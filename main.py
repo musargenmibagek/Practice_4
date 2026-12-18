@@ -44,9 +44,9 @@ def get_array(rows, columns):
         f"Выберите как создать массив\n"
         f"1. Вручную\n"
         f"2. Автоматически\n"
-        f"3. Назад\n"
+        f"0. Назад\n"
         f"{'-' * 50}\n"
-    )).strip() != "3":
+    )).strip() != "0":
 
         if way_of_creating == "1":
             array = np.zeros(shape=(rows, columns), dtype=int)
@@ -71,7 +71,7 @@ def get_array(rows, columns):
             return array
 
         else:
-            print("Ошибка. Введите целое число от 1 до 3")
+            print("Ошибка. Введите целое число от 1 до 2")
 
 
 def run_functions(array):
@@ -83,15 +83,15 @@ def run_functions(array):
         f"3. Поиск количества отрицательных элементов ниже главной диагонали\n"
         f"4. Поиск столбца с наибольшей суммой элементов\n"
         f"5. Удаление столбца, в котором находится максимальный элемент\n"
-        f"6. Назад\n"
+        f"0. Назад\n"
         f"{'-' * 50}\n"
-    ).strip()) != "6":
+    ).strip()) != "0":
 
         match function_number:
             case "1":
                 print(f"Результат:\n"
                       f"{square_of_array(array)}")
-                while input("1. Назад\n") != "1":
+                while input("0. Назад\n") != "0":
                     continue
 
             case "2":
@@ -100,14 +100,14 @@ def run_functions(array):
                     print(f"Сумма строки {n + 1}: {row_sum}")
                 for n, column_sum in enumerate(columns_sum):
                     print(f"Сумма столбца {n + 1}: {column_sum}")
-                while input("1. Назад\n") != "1":
+                while input("0. Назад\n") != "0":
                     continue
 
             case "3":
                 print(f"Результат:\n"
                       f"Найдено отрицательных элементов ниже главной диагонали:"
                       f" {count_negative_under_main_diagonal(array)}")
-                while input("1. Назад\n") != "1":
+                while input("0. Назад\n") != "0":
                     continue
 
             case "4":
@@ -116,17 +116,17 @@ def run_functions(array):
                       f"Элементы {column_number + 1}-го столбца"
                       f" имеют максимальную сумму. Его элементы:\n"
                       f"{column}")
-                while input("1. Назад\n") != "1":
+                while input("0. Назад\n") != "0":
                     continue
 
             case "5":
                 print(f"Результат:\n"
                       f"Массив без столбца, содержащего максимальный элемент:\n"
                       f"{delete_column_with_max_element(array)}")
-                while input("1. Назад\n") != "1":
+                while input("0. Назад\n") != "0":
                     continue
             case _:
-                print("Ошибка. Введите целое число от 1 до 6.")
+                print("Ошибка. Введите целое число от 1 до 5.")
 
 
 def run_menu():
@@ -140,9 +140,9 @@ def run_menu():
         f"2. Создание массива\n"
         f"3. Просмотр созданного массива\n"
         f"4. Выполнение функций\n"
-        f"5. Выход\n"
+        f"0. Выход\n"
         f"{'-' * 50}\n"
-    ).strip()) != "5":
+    ).strip()) != "0":
 
         match user_input:
             case "1":
@@ -181,7 +181,7 @@ def run_menu():
                     print("Нет созданного массива.")
 
             case _:
-                print("Ошибка. Введите целое число от 1 до 5")
+                print("Ошибка. Введите целое число от 1 до 4")
 
 
 def main():
