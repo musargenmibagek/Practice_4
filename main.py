@@ -1,6 +1,10 @@
 import numpy as np
 
 
+def pause():
+    input("0. Назад\n")
+
+
 def square_of_array(array):
     return array ** 2
 
@@ -25,7 +29,7 @@ def get_column_with_max_sum(array):
 def delete_column_with_max_element(array):
     shape_of_array = array.shape
     index_of_max_element = np.argmax(array)
-    row, column = np.unravel_index(index_of_max_element, shape_of_array)
+    _, column = np.unravel_index(index_of_max_element, shape_of_array)
     return np.delete(array, column, axis=1)
 
 
@@ -44,34 +48,35 @@ def get_array(rows, columns):
         f"Выберите как создать массив\n"
         f"1. Вручную\n"
         f"2. Автоматически\n"
-        f"3. Назад\n"
+        f"0. Назад\n"
         f"{'-' * 50}\n"
-    )).strip() != "3":
+    )).strip() != "0":
 
-        if way_of_creating == "1":
-            array = np.zeros(shape=(rows, columns), dtype=int)
-            for row in range(rows):
-                for column in range(columns):
-                    while True:
-                        try:
-                            array[row, column] = int(input(
-                                f"Введите элемент с индексом "
-                                f"({row + 1}, {column + 1}): "))
-                            break
-                        except ValueError:
-                            print("Ошибка: введите целое число.")
-            print(f"Создан массив: \n"
-                  f"{array}")
-            return array
+        match way_of_creating:
+            case "1":
+                array = np.zeros(shape=(rows, columns), dtype=int)
+                for row in range(rows):
+                    for column in range(columns):
+                        while True:
+                            try:
+                                array[row, column] = int(input(
+                                    f"Введите элемент с индексом "
+                                    f"({row + 1}, {column + 1}): "))
+                                break
+                            except ValueError:
+                                print("Ошибка: введите целое число.")
+                print(f"Создан массив: \n"
+                      f"{array}")
+                return array
 
-        elif way_of_creating == "2":
-            array = np.random.randint(0, 101, size=(rows, columns))
-            print(f"Создан массив: \n"
-                  f"{array}")
-            return array
+            case "2":
+                array = np.random.randint(0, 101, size=(rows, columns))
+                print(f"Создан массив: \n"
+                      f"{array}")
+                return array
 
-        else:
-            print("Ошибка. Введите целое число от 1 до 3")
+            case _:
+                print("Ошибка. Введите целое число от 1 до 2")
 
 
 def run_functions(array):
@@ -83,49 +88,45 @@ def run_functions(array):
         f"3. Поиск количества отрицательных элементов ниже главной диагонали\n"
         f"4. Поиск столбца с наибольшей суммой элементов\n"
         f"5. Удаление столбца, в котором находится максимальный элемент\n"
-        f"6. Назад\n"
+        f"0. Назад\n"
         f"{'-' * 50}\n"
-    ).strip()) != "6":
+    ).strip()) != "0":
 
-        if function_number == "1":
-            print(f"Результат:\n"
-                  f"{square_of_array(array)}")
-            while input("1. Назад\n") != "1":
-                continue
+        match function_number:
+            case "1":
+                print(f"Результат:\n"
+                      f"{square_of_array(array)}")
+                pause()
 
-        elif function_number == "2":
-            rows_sum, columns_sum = rows_and_columns_sums(array)
-            for n, row_sum in enumerate(rows_sum):
-                print(f"Сумма строки {n + 1}: {row_sum}")
-            for n, column_sum in enumerate(columns_sum):
-                print(f"Сумма столбца {n + 1}: {column_sum}")
-            while input("1. Назад\n") != "1":
-                continue
+            case "2":
+                rows_sum, columns_sum = rows_and_columns_sums(array)
+                for n, row_sum in enumerate(rows_sum):
+                    print(f"Сумма строки {n + 1}: {row_sum}")
+                for n, column_sum in enumerate(columns_sum):
+                    print(f"Сумма столбца {n + 1}: {column_sum}")
+                pause()
 
-        elif function_number == "3":
-            print(f"Результат:\n"
-                  f"Найдено отрицательных элементов ниже главной диагонали:"
-                  f" {count_negative_under_main_diagonal(array)}")
-            while input("1. Назад\n") != "1":
-                continue
+            case "3":
+                print(f"Результат:\n"
+                      f"Найдено отрицательных элементов ниже главной диагонали:"
+                      f" {count_negative_under_main_diagonal(array)}")
+                pause()
 
-        elif function_number == "4":
-            column_number, column = get_column_with_max_sum(array)
-            print(f"Результат:\n"
-                  f"Элементы {column_number + 1}-го столбца"
-                  f" имеют максимальную сумму. Его элементы:\n"
-                  f"{column}")
-            while input("1. Назад\n") != "1":
-                continue
+            case "4":
+                column_number, column = get_column_with_max_sum(array)
+                print(f"Результат:\n"
+                      f"Элементы {column_number + 1}-го столбца"
+                      f" имеют максимальную сумму. Его элементы:\n"
+                      f"{column}")
+                pause()
 
-        elif function_number == "5":
-            print(f"Результат:\n"
-                  f"Массив без столбца, содержащего максимальный элемент:\n"
-                  f"{delete_column_with_max_element(array)}")
-            while input("1. Назад\n") != "1":
-                continue
-        else:
-            print("Ошибка. Введите целое число от 1 до 6.")
+            case "5":
+                print(f"Результат:\n"
+                      f"Массив без столбца, содержащего максимальный элемент:\n"
+                      f"{delete_column_with_max_element(array)}")
+                pause()
+            case _:
+                print("Ошибка. Введите целое число от 1 до 5.")
 
 
 def run_menu():
@@ -139,47 +140,48 @@ def run_menu():
         f"2. Создание массива\n"
         f"3. Просмотр созданного массива\n"
         f"4. Выполнение функций\n"
-        f"5. Выход\n"
+        f"0. Выход\n"
         f"{'-' * 50}\n"
-    ).strip()) != "5":
+    ).strip()) != "0":
 
-        if user_input == "1":
-            try:
-                new_rows, new_columns = input_shape()
-                if new_rows <= 0 or new_columns <= 0:
-                    raise ValueError(
-                        "Количество строк и столбцов должно быть больше 0"
-                    )
-                rows, columns = new_rows, new_columns
-                print(f"Введена размерность массива: {rows} x {columns}")
-            except ValueError as e:
-                print(e)
+        match user_input:
+            case "1":
+                try:
+                    new_rows, new_columns = input_shape()
+                    if new_rows <= 0 or new_columns <= 0:
+                        raise ValueError(
+                            "Количество строк и столбцов должно быть больше 0"
+                        )
+                    rows, columns = new_rows, new_columns
+                    print(f"Введена размерность массива: {rows} x {columns}")
+                except ValueError as e:
+                    print(e)
 
-        elif user_input == "2":
-            if rows == 0 or columns == 0:
-                print("Размерность массива не введена.")
-            else:
-                new_array = get_array(rows, columns)
-                if new_array is not None:
-                    array = new_array
+            case "2":
+                if rows == 0 or columns == 0:
+                    print("Размерность массива не введена.")
                 else:
-                    print("Создание нового массива отменено.")
+                    new_array = get_array(rows, columns)
+                    if new_array is not None:
+                        array = new_array
+                    else:
+                        print("Создание нового массива отменено.")
 
-        elif user_input == "3":
-            if array is not None:
-                print(f"Текущий массив: \n"
-                      f"{array}")
-            else:
-                print("Нет созданного массива.")
+            case "3":
+                if array is not None:
+                    print(f"Текущий массив: \n"
+                          f"{array}")
+                else:
+                    print("Нет созданного массива.")
 
-        elif user_input == "4":
-            if array is not None:
-                run_functions(array)
-            else:
-                print("Нет созданного массива.")
+            case "4":
+                if array is not None:
+                    run_functions(array)
+                else:
+                    print("Нет созданного массива.")
 
-        else:
-            print("Ошибка. Введите целое число от 1 до 5")
+            case _:
+                print("Ошибка. Введите целое число от 1 до 4")
 
 
 def main():
