@@ -48,30 +48,31 @@ def get_array(rows, columns):
         f"{'-' * 50}\n"
     )).strip() != "0":
 
-        if way_of_creating == "1":
-            array = np.zeros(shape=(rows, columns), dtype=int)
-            for row in range(rows):
-                for column in range(columns):
-                    while True:
-                        try:
-                            array[row, column] = int(input(
-                                f"Введите элемент с индексом "
-                                f"({row + 1}, {column + 1}): "))
-                            break
-                        except ValueError:
-                            print("Ошибка: введите целое число.")
-            print(f"Создан массив: \n"
-                  f"{array}")
-            return array
+        match way_of_creating:
+            case "1":
+                array = np.zeros(shape=(rows, columns), dtype=int)
+                for row in range(rows):
+                    for column in range(columns):
+                        while True:
+                            try:
+                                array[row, column] = int(input(
+                                    f"Введите элемент с индексом "
+                                    f"({row + 1}, {column + 1}): "))
+                                break
+                            except ValueError:
+                                print("Ошибка: введите целое число.")
+                print(f"Создан массив: \n"
+                      f"{array}")
+                return array
 
-        elif way_of_creating == "2":
-            array = np.random.randint(0, 101, size=(rows, columns))
-            print(f"Создан массив: \n"
-                  f"{array}")
-            return array
+            case "2":
+                array = np.random.randint(0, 101, size=(rows, columns))
+                print(f"Создан массив: \n"
+                      f"{array}")
+                return array
 
-        else:
-            print("Ошибка. Введите целое число от 1 до 2")
+            case _:
+                print("Ошибка. Введите целое число от 1 до 2")
 
 
 def run_functions(array):
