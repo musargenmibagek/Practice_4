@@ -87,45 +87,46 @@ def run_functions(array):
         f"{'-' * 50}\n"
     ).strip()) != "6":
 
-        if function_number == "1":
-            print(f"Результат:\n"
-                  f"{square_of_array(array)}")
-            while input("1. Назад\n") != "1":
-                continue
+        match function_number:
+            case "1":
+                print(f"Результат:\n"
+                      f"{square_of_array(array)}")
+                while input("1. Назад\n") != "1":
+                    continue
 
-        elif function_number == "2":
-            rows_sum, columns_sum = rows_and_columns_sums(array)
-            for n, row_sum in enumerate(rows_sum):
-                print(f"Сумма строки {n + 1}: {row_sum}")
-            for n, column_sum in enumerate(columns_sum):
-                print(f"Сумма столбца {n + 1}: {column_sum}")
-            while input("1. Назад\n") != "1":
-                continue
+            case "2":
+                rows_sum, columns_sum = rows_and_columns_sums(array)
+                for n, row_sum in enumerate(rows_sum):
+                    print(f"Сумма строки {n + 1}: {row_sum}")
+                for n, column_sum in enumerate(columns_sum):
+                    print(f"Сумма столбца {n + 1}: {column_sum}")
+                while input("1. Назад\n") != "1":
+                    continue
 
-        elif function_number == "3":
-            print(f"Результат:\n"
-                  f"Найдено отрицательных элементов ниже главной диагонали:"
-                  f" {count_negative_under_main_diagonal(array)}")
-            while input("1. Назад\n") != "1":
-                continue
+            case "3":
+                print(f"Результат:\n"
+                      f"Найдено отрицательных элементов ниже главной диагонали:"
+                      f" {count_negative_under_main_diagonal(array)}")
+                while input("1. Назад\n") != "1":
+                    continue
 
-        elif function_number == "4":
-            column_number, column = get_column_with_max_sum(array)
-            print(f"Результат:\n"
-                  f"Элементы {column_number + 1}-го столбца"
-                  f" имеют максимальную сумму. Его элементы:\n"
-                  f"{column}")
-            while input("1. Назад\n") != "1":
-                continue
+            case "4":
+                column_number, column = get_column_with_max_sum(array)
+                print(f"Результат:\n"
+                      f"Элементы {column_number + 1}-го столбца"
+                      f" имеют максимальную сумму. Его элементы:\n"
+                      f"{column}")
+                while input("1. Назад\n") != "1":
+                    continue
 
-        elif function_number == "5":
-            print(f"Результат:\n"
-                  f"Массив без столбца, содержащего максимальный элемент:\n"
-                  f"{delete_column_with_max_element(array)}")
-            while input("1. Назад\n") != "1":
-                continue
-        else:
-            print("Ошибка. Введите целое число от 1 до 6.")
+            case "5":
+                print(f"Результат:\n"
+                      f"Массив без столбца, содержащего максимальный элемент:\n"
+                      f"{delete_column_with_max_element(array)}")
+                while input("1. Назад\n") != "1":
+                    continue
+            case _:
+                print("Ошибка. Введите целое число от 1 до 6.")
 
 
 def run_menu():
@@ -143,43 +144,44 @@ def run_menu():
         f"{'-' * 50}\n"
     ).strip()) != "5":
 
-        if user_input == "1":
-            try:
-                new_rows, new_columns = input_shape()
-                if new_rows <= 0 or new_columns <= 0:
-                    raise ValueError(
-                        "Количество строк и столбцов должно быть больше 0"
-                    )
-                rows, columns = new_rows, new_columns
-                print(f"Введена размерность массива: {rows} x {columns}")
-            except ValueError as e:
-                print(e)
+        match user_input:
+            case "1":
+                try:
+                    new_rows, new_columns = input_shape()
+                    if new_rows <= 0 or new_columns <= 0:
+                        raise ValueError(
+                            "Количество строк и столбцов должно быть больше 0"
+                        )
+                    rows, columns = new_rows, new_columns
+                    print(f"Введена размерность массива: {rows} x {columns}")
+                except ValueError as e:
+                    print(e)
 
-        elif user_input == "2":
-            if rows == 0 or columns == 0:
-                print("Размерность массива не введена.")
-            else:
-                new_array = get_array(rows, columns)
-                if new_array is not None:
-                    array = new_array
+            case "2":
+                if rows == 0 or columns == 0:
+                    print("Размерность массива не введена.")
                 else:
-                    print("Создание нового массива отменено.")
+                    new_array = get_array(rows, columns)
+                    if new_array is not None:
+                        array = new_array
+                    else:
+                        print("Создание нового массива отменено.")
 
-        elif user_input == "3":
-            if array is not None:
-                print(f"Текущий массив: \n"
-                      f"{array}")
-            else:
-                print("Нет созданного массива.")
+            case "3":
+                if array is not None:
+                    print(f"Текущий массив: \n"
+                          f"{array}")
+                else:
+                    print("Нет созданного массива.")
 
-        elif user_input == "4":
-            if array is not None:
-                run_functions(array)
-            else:
-                print("Нет созданного массива.")
+            case "4":
+                if array is not None:
+                    run_functions(array)
+                else:
+                    print("Нет созданного массива.")
 
-        else:
-            print("Ошибка. Введите целое число от 1 до 5")
+            case _:
+                print("Ошибка. Введите целое число от 1 до 5")
 
 
 def main():
