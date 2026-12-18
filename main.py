@@ -29,7 +29,7 @@ def get_column_with_max_sum(array):
 def delete_column_with_max_element(array):
     shape_of_array = array.shape
     index_of_max_element = np.argmax(array)
-    row, column = np.unravel_index(index_of_max_element, shape_of_array)
+    _, column = np.unravel_index(index_of_max_element, shape_of_array)
     return np.delete(array, column, axis=1)
 
 
