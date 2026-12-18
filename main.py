@@ -1,6 +1,10 @@
 import numpy as np
 
 
+def pause():
+    input("0. Назад\n")
+
+
 def square_of_array(array):
     return array ** 2
 
@@ -92,8 +96,7 @@ def run_functions(array):
             case "1":
                 print(f"Результат:\n"
                       f"{square_of_array(array)}")
-                while input("0. Назад\n") != "0":
-                    continue
+                pause()
 
             case "2":
                 rows_sum, columns_sum = rows_and_columns_sums(array)
@@ -101,15 +104,13 @@ def run_functions(array):
                     print(f"Сумма строки {n + 1}: {row_sum}")
                 for n, column_sum in enumerate(columns_sum):
                     print(f"Сумма столбца {n + 1}: {column_sum}")
-                while input("0. Назад\n") != "0":
-                    continue
+                pause()
 
             case "3":
                 print(f"Результат:\n"
                       f"Найдено отрицательных элементов ниже главной диагонали:"
                       f" {count_negative_under_main_diagonal(array)}")
-                while input("0. Назад\n") != "0":
-                    continue
+                pause()
 
             case "4":
                 column_number, column = get_column_with_max_sum(array)
@@ -117,15 +118,13 @@ def run_functions(array):
                       f"Элементы {column_number + 1}-го столбца"
                       f" имеют максимальную сумму. Его элементы:\n"
                       f"{column}")
-                while input("0. Назад\n") != "0":
-                    continue
+                pause()
 
             case "5":
                 print(f"Результат:\n"
                       f"Массив без столбца, содержащего максимальный элемент:\n"
                       f"{delete_column_with_max_element(array)}")
-                while input("0. Назад\n") != "0":
-                    continue
+                pause()
             case _:
                 print("Ошибка. Введите целое число от 1 до 5.")
 
